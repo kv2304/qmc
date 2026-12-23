@@ -2,3 +2,6 @@ numpy
 scipy
 matplotlib
 jupyter
+pybind11
+pytest
+setuptools

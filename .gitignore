@@ -3,3 +3,7 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 /data/
+build/
+*.egg-info/
+*.so
+.pytest_cache/
