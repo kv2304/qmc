@@ -1,1 +1,1 @@
-from ._engine import distance
+from ._core import distance

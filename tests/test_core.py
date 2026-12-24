@@ -1,3 +1,5 @@
+"""C++ core against NumPy."""
+
 import numpy as np
 import qmc
 

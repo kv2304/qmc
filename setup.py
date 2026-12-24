@@ -8,9 +8,9 @@ setup(
     install_requires=["numpy"],
     ext_modules=[
         Pybind11Extension(
-            "qmc._engine",
+            "qmc._core",
             ["src/bindings.cpp"],
-            depends=["src/engine.hpp", "src/hydrogen.hpp"],
+            depends=["src/core.hpp", "src/hydrogen.hpp"],
             cxx_std=17,
             extra_compile_args=["-O3"],
         )
