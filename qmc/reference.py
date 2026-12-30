@@ -28,6 +28,18 @@ def local_energy(r1, r2, R, alpha):
     return kinetic - 1 / r1A - 1 / r1B - 1 / r2A - 1 / r2B + 1 / r12 + nuclei
 
 
-def run(R, alpha, walkers, steps, step_size, seed):
+def run(R, alpha, walkers, steps, step_size, seed, burn_in=200):
     """Return local energies, shape (steps, walkers)."""
-    raise NotImplementedError
+    rng = np.random.default_rng(seed)
+    r = rng.normal(size=(2, walkers, 3))
+    r[:, :, 2] += np.array([[-R / 2], [R / 2]])
+    old = log_psi(*r, R, alpha)
+    energies = np.empty((steps, walkers))
+    for step in range(-burn_in, steps):
+        trial = r + step_size * rng.normal(size=r.shape)
+        new = log_psi(*trial, R, alpha)
+        accept = rng.random(walkers) < np.exp(np.minimum(2 * (new - old), 0))
+        r[:, accept], old[accept] = trial[:, accept], new[accept]
+        if step >= 0:
+            energies[step] = local_energy(*r, R, alpha)
+    return energies
